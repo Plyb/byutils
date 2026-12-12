@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Optional, Any, Union
+from typing import TYPE_CHECKING, Optional, Any, Sequence, Union
 from pathlib import Path
 import json
 import os
@@ -297,6 +297,29 @@ def prefetch_model(
         >>> prefetch_model("meta-llama/Llama-3.1-8B-Instruct")
     """
     return _get_cached_model_path(model_id, cache_dir, allow_download=True)
+
+
+WEIGHT_FORMATS_DUPLICATING_SAFETENSORS: tuple[str, ...] = (
+    "*.bin", "*.pt", "*.pth", "*.gguf", "*.h5", "*.msgpack", "*.onnx",
+)
+
+
+def download_model_files(
+    model_id: str,
+    ignore_patterns: Sequence[str] = WEIGHT_FORMATS_DUPLICATING_SAFETENSORS,
+) -> str:
+    """
+    Download a model's files, without loading it, into the standard HF hub cache
+    (``$HF_HOME/hub``), so that ``from_pretrained(model_id)`` finds it. Run on a login node.
+
+    Unlike ``prefetch_model``, files matching ``ignore_patterns`` are skipped.
+
+    Returns:
+        Path to the cached snapshot
+    """
+    from huggingface_hub import snapshot_download
+
+    return snapshot_download(repo_id=model_id, ignore_patterns=list(ignore_patterns))
 
 
 def prefetch_dataset(

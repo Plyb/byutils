@@ -39,6 +39,7 @@ from .loaders import (
     load_dataset,
     load_pipeline,
     prefetch_model,
+    download_model_files,
     prefetch_dataset,
 )
 from .exceptions import (
@@ -55,6 +56,7 @@ __all__ = [
     "load_pipeline",
     # Prefetch functions
     "prefetch_model",
+    "download_model_files",
     "prefetch_dataset",
     # Configuration and storage paths
     "Config",

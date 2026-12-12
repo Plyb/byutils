@@ -139,6 +139,10 @@ Create a HuggingFace pipeline with cache awareness.
 
 Pre-download a model to cache. Run this on a login node before submitting compute jobs.
 
+#### `download_model_files(model_id, ignore_patterns=...)`
+
+Download a model into the standard `$HF_HOME/hub` cache, skipping `ignore_patterns` (default: `.bin`, `.pt`, `.pth`, `.gguf`, `.h5`, `.msgpack`, `.onnx`). Returns the snapshot path. Run on a login node.
+
 #### `prefetch_dataset(path, name=None, cache_dir=None, **kwargs)`
 
 Pre-download a dataset to cache. Run this on a login node before submitting compute jobs.
